@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VibeChat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Animated gradient background -->
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+
+  <!-- Join screen -->
+  <div id="join" class="card join-card">
+    <h1>VibeChat</h1>
+    <p>Pick a name and jump in.</p>
+    <div class="join-row">
+      <input id="username" maxlength="24" placeholder="Your name" />
+      <button id="joinBtn">Enter</button>
+    </div>
+  </div>
+
+  <!-- Chat UI -->
+  <div id="app" class="app hidden">
+    <aside class="sidebar glass">
+      <div class="brand">
+        <span class="dot"></span>
+        <h2>VibeChat</h2>
+      </div>
+      <div class="users-title">Online</div>
+      <ul id="users" class="users"></ul>
+    </aside>
+
+    <main class="chat glass">
+      <div id="messages" class="messages"></div>
+      <div id="typing" class="typing hidden"></div>
+      <form id="sendForm" class="composer">
+        <input id="messageInput" placeholder="Type a message..." autocomplete="off" />
+        <button id="sendBtn" aria-label="Send">
+          <svg viewBox="0 0 24 24" class="send-icon" width="22" height="22" fill="currentColor">
+            <path d="M2 21l21-9L2 3v7l15 2-15 2z"/>
+          </svg>
+        </button>
+      </form>
+    </main>
+  </div>
+
+  <audio id="snd-in" src="beep-in.mp3" preload="auto"></audio>
+  <audio id="snd-out" src="beep-out.mp3" preload="auto"></audio>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>
